@@ -1,0 +1,90 @@
+.page-title {
+  margin: 24rpx 0 30rpx;
+  font-size: 42rpx;
+  font-weight: 500;
+}
+
+.cart-list {
+  display: grid;
+  gap: 20rpx;
+}
+
+.cart-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 140rpx 1fr;
+  gap: 20rpx;
+  padding: 22rpx;
+  border: 1rpx solid #e9bbaa;
+  border-radius: 40rpx;
+  background: #fffdf9;
+  box-shadow: 0 16rpx 36rpx rgba(235, 151, 131, .14);
+}
+
+.cart-card image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 30rpx;
+}
+
+.cart-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.cart-meta {
+  margin-top: 6rpx;
+  color: #a7837b;
+  font-size: 23rpx;
+}
+
+.cart-price {
+  margin-top: 10rpx;
+  color: #9b5d49;
+}
+
+.quantity {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.quantity button {
+  width: 54rpx;
+  height: 54rpx;
+  padding: 0;
+  color: #fffdfb;
+  line-height: 52rpx;
+  border-radius: 18rpx;
+  background: #f6a28e;
+}
+
+.delete-line {
+  position: absolute;
+  right: 20rpx;
+  bottom: 22rpx;
+  color: #a7837b;
+  font-size: 22rpx;
+  background: transparent;
+}
+
+.cart-summary {
+  margin-top: 28rpx;
+  padding: 28rpx;
+}
+
+.total-price {
+  margin-top: 8rpx;
+  color: #9b5d49;
+  font-size: 38rpx;
+  font-weight: 500;
+}
+
+.primary-button,
+.submit-button {
+  margin-top: 24rpx;
+  color: #fffdfb;
+  border-radius: 28rpx;
+  background: linear-gradient(145deg, #f8bca9, #f6a28e);
+}

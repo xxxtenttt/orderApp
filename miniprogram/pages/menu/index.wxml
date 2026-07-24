@@ -1,0 +1,128 @@
+<view class="page-shell menu-page">
+  <view class="decor decor-bow">⋈</view>
+  <view class="decor decor-heart">♡</view>
+
+  <view class="hero">
+    <image class="hero-kitty" src="/assets/home-hero.webp" mode="aspectFill" />
+    <view class="hero-title">今天想吃什么呀</view>
+    <view class="hero-subtitle">为你挑选好吃的一餐</view>
+  </view>
+
+  <view class="category-grid">
+    <button
+      wx:for="{{categoryViews}}"
+      wx:key="key"
+      class="category-card {{item.selected ? 'is-selected' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="selectCategory"
+    >
+      <text>{{item.name}}</text>
+      <image src="{{item.image}}" mode="aspectFill" />
+    </button>
+  </view>
+
+  <view class="product-grid">
+    <view class="product-card" wx:for="{{productViews}}" wx:key="id">
+      <button
+        class="favorite-button {{item.favorite ? 'is-favorite' : ''}}"
+        data-id="{{item.id}}"
+        catchtap="toggleFavorite"
+      >{{item.favorite ? '♥' : '♡'}}</button>
+      <view class="product-image-wrap">
+        <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+      </view>
+      <view class="product-name">{{item.name}}</view>
+      <view class="product-desc">{{item.description}}</view>
+      <view class="product-footer">
+        <view class="product-price">{{item.priceText}}</view>
+        <button class="add-button" data-id="{{item.id}}" bindtap="addProduct">＋</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{milkDialog.visible}}" class="dialog-mask" bindtap="closeMilkDialog">
+    <view class="milk-dialog" catchtap="noop">
+      <view class="dialog-heading">
+        <image src="/assets/category-drink.webp" mode="aspectFill" />
+        <view class="dialog-heading-copy">
+          <view class="dialog-title">{{milkDialog.product.name}}</view>
+          <view class="dialog-subtitle">选好喜欢的口味吧</view>
+        </view>
+        <view class="dialog-bow">⋈</view>
+        <button class="dialog-close" bindtap="closeMilkDialog">×</button>
+      </view>
+
+      <view class="option-group">
+        <view class="option-title">规格</view>
+        <radio-group class="option-row" data-field="size" bindchange="changeOption">
+          <label class="option-item">
+          <radio value="medium" checked="{{milkDialog.options.size == 'medium'}}" color="#F6A28E" />
+            <text>中杯 {{milkDialog.mediumText}}</text>
+          </label>
+          <label class="option-item">
+          <radio value="large" checked="{{milkDialog.options.size == 'large'}}" color="#F6A28E" />
+            <text>大杯 {{milkDialog.largeText}}</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="option-group">
+        <view class="option-title">温度</view>
+        <radio-group class="option-row" data-field="temperature" bindchange="changeOption">
+          <label class="option-item" wx:for="{{temperatureOptions}}" wx:key="value">
+            <radio value="{{item.value}}" checked="{{milkDialog.options.temperature == item.value}}" color="#F6A28E" />
+            <text>{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="option-group">
+        <view class="option-title">甜度</view>
+        <radio-group class="option-row" data-field="sweetness" bindchange="changeOption">
+          <label class="option-item" wx:for="{{sweetnessOptions}}" wx:key="value">
+            <radio value="{{item.value}}" checked="{{milkDialog.options.sweetness == item.value}}" color="#F6A28E" />
+            <text>{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="option-group note-group">
+        <view class="option-title">其他要求</view>
+        <input
+          class="note-input"
+          value="{{milkDialog.itemNote}}"
+          placeholder="例如：珍珠少一点"
+          placeholder-class="note-placeholder"
+          bindinput="changeNote"
+        />
+        <view class="note-heart">♡</view>
+      </view>
+
+      <button class="confirm-button" bindtap="confirmMilkTea">
+        <text>⋈</text><text>加入购物车</text><text>⋈</text>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{loginDialog.visible}}" class="dialog-mask login-mask">
+    <view class="login-dialog">
+      <image class="login-kitty" src="/assets/home-hero.webp" mode="aspectFill" />
+      <view class="login-title">欢迎来吃惑点餐</view>
+      <view class="login-subtitle">第一次来，请留下你的微信头像和昵称</view>
+      <button class="login-avatar" open-type="chooseAvatar" bindchooseavatar="chooseLoginAvatar">
+        <image wx:if="{{loginDialog.avatarUrl}}" src="{{loginDialog.avatarUrl}}" mode="aspectFill" />
+        <image wx:else src="/assets/home-hero.webp" mode="aspectFill" />
+        <text>{{loginDialog.avatarUrl ? '更换头像' : '选择头像'}}</text>
+      </button>
+      <input
+        class="login-nickname"
+        type="nickname"
+        value="{{loginDialog.nickname}}"
+        placeholder="填写微信昵称"
+        placeholder-class="note-placeholder"
+        bindinput="changeLoginNickname"
+      />
+      <button class="confirm-button login-confirm" bindtap="completeLogin">进入点餐</button>
+    </view>
+  </view>
+</view>

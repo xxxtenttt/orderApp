@@ -1,0 +1,18 @@
+<view class="tabbar">
+  <view
+    wx:for="{{items}}"
+    wx:key="pagePath"
+    class="tab-item {{selected == index ? 'is-selected' : ''}} {{index == 2 ? 'is-cart' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <view wx:if="{{index == 2}}" class="cart-button">
+      <view class="cart-bow">⋈</view>
+      <text class="cart-plus">＋</text>
+      <text wx:if="{{cartCount}}" class="cart-count">{{cartCount}}</text>
+    </view>
+    <image wx:elif="{{item.icon}}" class="tab-icon" src="{{item.icon}}" mode="aspectFill" />
+    <text wx:if="{{index != 2}}" class="tab-text">{{item.text}}</text>
+  </view>
+</view>

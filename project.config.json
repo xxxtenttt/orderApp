@@ -1,0 +1,18 @@
+{
+  "description": "吃惑微信小程序",
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "compileHotReLoad": true,
+    "useCompilerPlugins": ["typescript"]
+  },
+  "compileType": "miniprogram",
+  "appid": "wx41c0ea0962cae3ab",
+  "projectname": "chi-huo",
+  "simulatorType": "wechat",
+  "condition": {}
+}

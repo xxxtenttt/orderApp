@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/menu/index",
+    "pages/favorites/index",
+    "pages/cart/index",
+    "pages/orders/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "吃惑",
+    "navigationBarBackgroundColor": "#FFFEFC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF7F3",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9B756C",
+    "selectedColor": "#F28F7D",
+    "backgroundColor": "#FFF9F5",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/menu/index", "text": "点餐" },
+      { "pagePath": "pages/favorites/index", "text": "收藏" },
+      { "pagePath": "pages/cart/index", "text": "购物车" },
+      { "pagePath": "pages/orders/index", "text": "订单" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

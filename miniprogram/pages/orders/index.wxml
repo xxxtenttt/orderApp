@@ -1,0 +1,22 @@
+<view class="page-shell">
+  <view class="page-title">点单记录</view>
+  <view wx:if="{{!orders.length}}" class="empty-state">还没有点单记录</view>
+  <view wx:else class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="order-head">
+        <view>
+          <view class="order-no">{{item.orderNo}}</view>
+          <view class="order-time">{{item.timeText}}</view>
+        </view>
+        <view class="status {{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="order-items">{{item.itemsText}}</view>
+      <view class="order-total">{{item.totalText}}</view>
+      <view class="order-actions">
+        <button data-id="{{item.id}}" bindtap="reorder">再来一单</button>
+        <button wx:if="{{item.status == 'normal'}}" data-id="{{item.id}}" bindtap="cancelOrder">取消</button>
+        <button data-id="{{item.id}}" bindtap="deleteOrder">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

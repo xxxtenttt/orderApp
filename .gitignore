@@ -1,0 +1,22 @@
+# Dependencies and generated packages
+node_modules/
+miniprogram_npm/
+
+# Build and test output
+dist/
+coverage/
+*.log
+
+# WeChat Developer Tools local-only settings
+project.private.config.json
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+

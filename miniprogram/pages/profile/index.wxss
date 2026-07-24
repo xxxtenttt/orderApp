@@ -1,0 +1,60 @@
+.profile-card {
+  display: grid;
+  grid-template-columns: 132rpx 1fr;
+  gap: 24rpx;
+  align-items: center;
+  margin-top: 28rpx;
+  padding: 30rpx;
+}
+
+.avatar-button {
+  width: 132rpx;
+  height: 132rpx;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 42rpx;
+  background: #fff7f3;
+}
+
+.avatar-button image {
+  width: 100%;
+  height: 100%;
+}
+
+.profile-label {
+  color: #a7837b;
+  font-size: 24rpx;
+}
+
+.profile-copy input {
+  height: 72rpx;
+  margin-top: 8rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid #e9bbaa;
+  border-radius: 22rpx;
+  background: #fff7f3;
+}
+
+.save-button {
+  grid-column: 1 / -1;
+  color: #fffdfb;
+  border-radius: 26rpx;
+  background: linear-gradient(145deg, #f8bca9, #f6a28e);
+}
+
+.about-card {
+  margin-top: 24rpx;
+  padding: 30rpx;
+}
+
+.about-title {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.about-text {
+  margin-top: 12rpx;
+  color: #a7837b;
+  font-size: 25rpx;
+  line-height: 1.6;
+}

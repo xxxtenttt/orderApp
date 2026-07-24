@@ -1,0 +1,31 @@
+<view class="page-shell">
+  <view class="page-title">我的点单</view>
+  <view wx:if="{{!lines.length}}" class="empty-state">
+    <view>购物车还是空的</view>
+    <button class="primary-button" bindtap="goMenu">去点餐</button>
+  </view>
+  <view wx:else>
+    <view class="cart-list">
+      <view class="cart-card" wx:for="{{lines}}" wx:key="lineId">
+        <image src="{{item.image}}" mode="aspectFill" />
+        <view class="cart-copy">
+          <view class="cart-name">{{item.name}}</view>
+          <view wx:if="{{item.optionText}}" class="cart-meta">{{item.optionText}}</view>
+          <view wx:if="{{item.itemNote}}" class="cart-meta">备注：{{item.itemNote}}</view>
+          <view class="cart-price">{{item.lineTotalText}}</view>
+        </view>
+        <view class="quantity">
+          <button data-id="{{item.lineId}}" data-delta="-1" bindtap="changeQuantity">−</button>
+          <text>{{item.quantity}}</text>
+          <button data-id="{{item.lineId}}" data-delta="1" bindtap="changeQuantity">＋</button>
+        </view>
+        <button class="delete-line" data-id="{{item.lineId}}" bindtap="deleteLine">删除</button>
+      </view>
+    </view>
+    <view class="cart-summary soft-card">
+      <view>共 {{totalQuantity}} 件</view>
+      <view class="total-price">{{totalText}}</view>
+      <button class="submit-button" bindtap="submitOrder">提交点单</button>
+    </view>
+  </view>
+</view>

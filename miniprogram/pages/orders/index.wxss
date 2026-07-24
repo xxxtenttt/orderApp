@@ -1,0 +1,70 @@
+.page-title {
+  margin: 24rpx 0 30rpx;
+  font-size: 42rpx;
+  font-weight: 500;
+}
+
+.order-list {
+  display: grid;
+  gap: 22rpx;
+}
+
+.order-card {
+  padding: 28rpx;
+  border: 1rpx solid #e9bbaa;
+  border-radius: 42rpx;
+  background: #fffdf9;
+  box-shadow: 0 18rpx 40rpx rgba(235, 151, 131, .15);
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.order-no {
+  font-weight: 500;
+}
+
+.order-time {
+  margin-top: 6rpx;
+  color: #a7837b;
+  font-size: 22rpx;
+}
+
+.status {
+  color: #9b5d49;
+}
+
+.status.cancelled {
+  color: #a7837b;
+}
+
+.order-items {
+  margin-top: 22rpx;
+  color: #6e443c;
+  line-height: 1.5;
+}
+
+.order-total {
+  margin-top: 14rpx;
+  color: #9b5d49;
+  font-size: 32rpx;
+}
+
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.order-actions button {
+  margin: 0;
+  color: #9b5d49;
+  font-size: 24rpx;
+  border: 1rpx solid #e9bbaa;
+  border-radius: 20rpx;
+  background: #fff7f3;
+}

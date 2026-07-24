@@ -1,0 +1,18 @@
+<view class="page-shell">
+  <view class="profile-card soft-card">
+    <button class="avatar-button" open-type="chooseAvatar" bindchooseavatar="chooseAvatar">
+      <image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" mode="aspectFill" />
+      <image wx:else src="/assets/home-hero.webp" mode="aspectFill" />
+    </button>
+    <view class="profile-copy">
+      <view class="profile-label">微信昵称</view>
+      <input value="{{nickname}}" placeholder="请输入昵称" bindinput="changeNickname" />
+    </view>
+    <button class="save-button" bindtap="saveProfile">保存资料</button>
+  </view>
+
+  <view class="about-card soft-card">
+    <view class="about-title">关于吃惑</view>
+    <view class="about-text">只记录朋友选择了什么，不涉及付款、配送或真实交易。</view>
+  </view>
+</view>

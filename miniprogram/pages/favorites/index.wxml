@@ -1,0 +1,16 @@
+<view class="page-shell">
+  <view class="page-title">我的收藏</view>
+  <view wx:if="{{!items.length}}" class="empty-state">还没有收藏喜欢的商品</view>
+  <view wx:else class="favorite-list">
+    <view class="favorite-card" wx:for="{{items}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" />
+      <view class="favorite-copy">
+        <view class="favorite-name">{{item.name}}</view>
+        <view class="favorite-desc">{{item.description}}</view>
+        <view class="favorite-price">{{item.priceText}}</view>
+      </view>
+      <button class="remove-button" data-id="{{item.id}}" bindtap="removeFavorite">♥</button>
+      <button class="go-button" data-category="{{item.category}}" bindtap="goMenu">去点餐</button>
+    </view>
+  </view>
+</view>
